@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MyCalendar</title>
+
+    <!-- Fuentes: Baskervville (Google Fonts) y Futura PT (Adobe Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+    <!-- Pega aquí el enlace de tu proyecto web de Adobe Fonts (sustituye TU-CODIGO) -->
+    <link rel="stylesheet" href="https://use.typekit.net/TU-CODIGO.css">
+
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -23,76 +32,89 @@
 
         <!-- En móvil está oculto hasta pulsar el botón -->
         <nav class="menu">
-            <a href="#inicio">Fun. Facts</a>
-            <a href="#esteticas">Estéticas</a>
+            <a href="#inicio">Fun Facts</a>
+            <a href="#esteticas">Filters</a>
             <a href="#que-es">¿Qué es una estética?</a>
         </nav>
     </header>
 
-    <main>
+    <main id="inicio">
 
-        <!-- ============ INTRO ============ -->
-        <section class="intro" id="inicio">
-            <p class="intro__kicker">Diseño Web Avanzado · Tema 4</p>
-            <h1>Un pequeño catálogo de estéticas</h1>
-            <p class="intro__texto" id="que-es">Una estética es un estilo visual reconocible: una combinación de colores, materiales, objetos y referencias que hace que algo se identifique al momento. Internet las ha multiplicado y les ha puesto nombre.</p>
+        <!-- ============ CALENDARIO (TABLA) ============ -->
+        <section class="calendario" aria-labelledby="titulo-calendario">
+            <h2 class="calendario__titulo" id="titulo-calendario">Calendar</h2>
+
+            <table class="calendario__tabla" aria-label="Months of 2026">
+                <tbody>
+                    <tr>
+                        <td><span>JAN</span></td>
+                        <td><span>FEB</span></td>
+                        <td><span>MAR</span></td>
+                        <td><span>APR</span></td>
+                        <td><span>MAY</span></td>
+                        <td><span>JUN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span>JUL</span></td>
+                        <td><span>AUG</span></td>
+                        <td><span>SEPT</span></td>
+                        <td><span>OCT</span></td>
+                        <td><span>NOV</span></td>
+                        <td><span>DIC</span></td>
+                    </tr>
+                </tbody>
+            </table>
         </section>
+
+        <h1 class="titulo-pagina">2026 Fun Facts</h1>
 
         <!-- ============ ACORDEÓN ============ -->
         <section class="acordeon" id="esteticas">
 
             <div class="acordeon__item">
                 <button type="button" class="acordeon__titulo">
-                    2026 starts and ends on a Thursday
+                    2026 starts and ends on a Thursday<img src="media/iconos/iconooscuro.svg" alt="">
                 </button>
                 <div class="acordeon__contenido">
-                    <p>Nació a principios de la década de 2010 como género de música electrónica y movimiento artístico surgido en internet. Mira con nostalgia e ironía la cultura de consumo de los años 80 y 90.</p>
-                    <p><strong>Elementos visuales:</strong> rosa y cian pastel, estatuas grecorromanas, palmeras, suelos de baldosa, logotipos de Windows 95, glitches y centros comerciales vacíos.</p>
+                    <p>A common year has 365 days, which is exactly 52 weeks plus 1 extra day, so it ends on the same day of the week it started. 2026 began on a Thursday (January 1) and ends on a Thursday (December 31), which gives it 53 Thursdays. That’s why 2027 starts on a Friday, and leap years work differently because they have one more day.</p>
                 </div>
             </div>
 
             <div class="acordeon__item">
                 <button type="button" class="acordeon__titulo">
-                    Cottagecore
+                    There are three Friday the 13ths<img src="media/iconos/iconooscuro.svg" alt="">
                 </button>
                 <div class="acordeon__contenido">
-                    <p>Se inspira en una visión idealizada de la vida rural y del campo. Valora lo hecho a mano, la calma y el contacto con la naturaleza, y se popularizó en comunidades como Tumblr.</p>
-                    <p><strong>Elementos visuales:</strong> colores desvaídos (rosa claro, verde oliva, marfil, ocre), cuadros vichy, estampados florales, encajes, cabañas, huertos, flores prensadas y juegos de té antiguos.</p>
+                    <p>There are three Friday the 13ths in 2026: February 13, March 13 and November 13. That’s the most a single year can have, and it happens because 2026 starts on a Thursday, so the 13th lands on a Friday in those three months.</p>
                 </div>
             </div>
 
             <div class="acordeon__item">
                 <button type="button" class="acordeon__titulo">
-                    Y2K
+                    Easter falls on April 5<img src="media/iconos/iconooscuro.svg" alt="">
                 </button>
                 <div class="acordeon__contenido">
-                    <p>Dominó la cultura popular aproximadamente entre 1995 y 2004, y toma su nombre del famoso "efecto 2000". Refleja el optimismo tecnológico del cambio de milenio.</p>
-                    <p><strong>Elementos visuales:</strong> cromados, azul hielo, blanco brillante, degradados, formas 3D redondeadas y brillantes, iconos de trazo grueso y los primeros móviles de tapa.</p>
+                    <p>Easter is a moveable feast based on the lunar calendar. In 2026 it falls on April 5 for Western churches, and Orthodox Easter follows a week later, on April 12.</p>
                 </div>
             </div>
 
-            <div class="acordeon__item">
+            <!-- Esta tarjeta aparece abierta, como en el Figma -->
+            <div class="acordeon__item2">
                 <button type="button" class="acordeon__titulo">
-                    Frutiger Aero
+                    The United States turns 250 on July 4<img src="media/iconos/iconoclaro.svg" alt="">
                 </button>
-                <div class="acordeon__contenido">
-                    <p>Estética de diseño muy presente entre mediados de los 2000 y principios de los 2010, también conocida como "Web 2.0 Gloss". Su nombre viene de las tipografías de Adrian Frutiger y de Windows Aero.</p>
-                    <p><strong>Elementos visuales:</strong> superficies brillantes y realistas, burbujas, agua, peces tropicales, praderas verdes bajo cielos azules, auroras y destellos de luz, en una paleta de blanco, verde y azul.</p>
+                <div class="acordeon__contenido" style="display: block;">
+                    <p>The Declaration of Independence was adopted in 1776, so 2026 is the semiquincentennial. July 4 falls on a Saturday this year.</p>
                 </div>
             </div>
+
         </section>
 
     </main>
 
-    <!-- ============ PIE ============ -->
-    <footer class="pie" id="fuente">
-        <p>Textos resumidos a partir de <a href="https://aesthetics.fandom.com/wiki/Aesthetics_Wiki" target="_blank" rel="noopener">Aesthetics Wiki</a> (Fandom), con licencia CC BY-SA.</p>
-    </footer>
-
-    <!-- Enlaza aquí jQuery y vuestro script -->
-     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-     <script src="js/script.js"></script>
-     
+    <!-- enlaces -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 </html>

@@ -1,14 +1,12 @@
-
 /* ---------- Variables ---------- */
 :root {
-  --crema: #F4E9D9;
-  --azulclaro: #2EBAE2;
-  --azuloscuro: #1E5E79;
-  --baskerville: 'Baskervville', serif;
-  --espaciado: 16px;
+    --crema: #F4E9D9;
+    --azulclaro: #2EBAE2;
+    --azuloscuro: #1E5E79;
+    --tinta: #1B1420;
 
-    --fuente-ui: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    --fuente-codigo: "Courier New", monospace;
+    --baskerville: "Baskervville", serif;
+    --futura: futura-pt, "Futura", "Century Gothic", sans-serif;
 
     --espacio: 1.5rem;
     --radio: 12px;
@@ -27,9 +25,15 @@ html {
     scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
 body {
     background-color: var(--crema);
-    color: var(--azulmarino);
+    color: var(--tinta);
     font-family: var(--baskerville);
     line-height: 1.6;
 }
@@ -56,10 +60,9 @@ a {
 
 .logo {
     font-size: 1.4rem;
-    font-weight: 800;
+    font-weight: 700;
     text-decoration: none;
 }
-
 
 /* Botón hamburguesa */
 .menu-btn {
@@ -76,12 +79,11 @@ a {
     display: block;
     width: 26px;
     height: 3px;
-    background-color: var(--color-superficie);
+    background-color: var(--crema);
     border-radius: 2px;
     transition: transform var(--transicion), opacity var(--transicion);
 }
 
-/* Clase que se añade con jQuery: las tres barras forman una X */
 .menu-btn.abierto span:nth-child(1) {
     transform: translateY(8px) rotate(45deg);
 }
@@ -94,7 +96,6 @@ a {
     transform: translateY(-8px) rotate(-45deg);
 }
 
-/* En móvil el menú empieza oculto: jQuery lo despliega */
 .menu {
     display: none;
     padding: 0 var(--espacio) 1rem;
@@ -103,22 +104,43 @@ a {
 .menu a {
     display: block;
     padding: 0.8rem 0;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    transition: color var(--transicion);
+    border-top: 1px solid rgba(244, 233, 217, 0.2);
 }
 
 .menu a:hover {
-    color: var(--color-acento);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
+/* Foco visible para teclado */
+.menu a:focus-visible,
+.menu-btn:focus-visible,
+.logo:focus-visible,
+.acordeon__titulo:focus-visible {
+    outline: 3px solid var(--crema);
+    outline-offset: -3px;
+}
+
+/* ---------- Título de la página ---------- */
+.titulo-pagina {
+    font-family: var(--baskerville);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 8vw, 4rem);
+    line-height: 1.1;
+    text-align: center;
+    margin: 3rem 1rem 3rem;
+}
 
 /* ---------- Acordeón ---------- */
 .acordeon {
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 1rem;
+    max-width: var(--ancho-max);
+    margin: 0 auto;
+    padding: 1rem;
 }
 
 .acordeon__item {
@@ -126,6 +148,7 @@ a {
     border-radius: var(--radio);
     overflow: hidden;
 }
+
 .acordeon__item2 {
     background-color: var(--azuloscuro);
     border-radius: var(--radio);
@@ -135,12 +158,14 @@ a {
 .acordeon__titulo {
     width: 100%;
     display: flex;
+    justify-content: space-between;   /* texto a la izquierda, icono a la derecha */
     align-items: center;
-    gap: 0.8rem;
-    padding: 1.1rem 1.3rem;
-    font: inherit;
-    font-size: 1.15rem;
+    gap: 1rem;
+    padding: 1.1rem 1.5rem;
+    font-family: var(--futura);
+    font-size: clamp(1.15rem, 3.4vw + 0.3rem, 2rem);
     font-weight: 700;
+    line-height: 1.2;
     text-align: left;
     color: var(--crema);
     background: none;
@@ -148,27 +173,21 @@ a {
     cursor: pointer;
 }
 
-/* Flecha a la derecha, creada con CSS */
-.acordeon__titulo::after {
-    content: "+";
-    margin-left: auto;
-    font-size: 1.5rem;
-    font-weight: 400;
-    line-height: 1;
-    color: var(--color-acento);
-    transition: transform var(--transicion);
-}
-
-/* Clase que se añade con jQuery al título abierto: el + se convierte en x */
-.acordeon__titulo.abierto::after {
-    transform: rotate(45deg);
+.acordeon__titulo img {
+    width: clamp(2rem, 6vw, 2.75rem);
+    height: auto;
+    flex-shrink: 0;
 }
 
 /* Contenido oculto por defecto: jQuery lo despliega */
 .acordeon__contenido {
     display: none;
-    padding: 0 1.3rem 1.3rem 3.1rem;
-    color: var(--color-suave);
+    padding: 0 1.5rem 1.5rem;          /* alineado con el título */
+    font-family: var(--futura);
+    font-size: clamp(1rem, 2.2vw + 0.3rem, 1.25rem);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--crema);
 }
 
 .acordeon__contenido p + p {
@@ -176,30 +195,57 @@ a {
 }
 
 .acordeon__contenido strong {
-    color: var(--color-texto);
+    color: var(--crema);
 }
 
-/* Punto de color de cada estética */
-.punto {
-    flex-shrink: 0;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 50%;
+/* ---------- Calendario (tabla de meses) ---------- */
+.calendario {
+    margin-top: 2rem;
 }
 
-.punto--vaporwave   { background: linear-gradient(135deg, #FF71CE, #01CDFE); }
-.punto--cottagecore { background: linear-gradient(135deg, #F4C2C2, #8A9A5B); }
-.punto--y2k         { background: linear-gradient(135deg, #C0C0C0, #7FDBFF); }
-.punto--frutiger    { background: linear-gradient(135deg, #7ED957, #3FA9F5); }
-.punto--academia    { background: linear-gradient(135deg, #5C4033, #800020); }
-.punto--cyberpunk   { background: linear-gradient(135deg, #F706CF, #00F0FF); }
-
-/* ---------- Pie ---------- */
-.pie {
-    padding: var(--espacio);
-    font-size: 0.85rem;
+.calendario__titulo {
+    font-family: var(--baskerville);
+    font-weight: 400;
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.1;
     text-align: center;
-    color: var(--color-suave);
+    margin-bottom: 1.5rem;
+}
+
+.calendario__tabla {
+    width: 100%;
+    table-layout: fixed;              /* las 6 columnas miden lo mismo */
+    border-collapse: collapse;
+}
+
+.calendario__tabla td {
+    height: clamp(10rem, 48vw, 15rem);
+    padding: 0 0 1.6rem;              /* separa el mes del borde inferior */
+    text-align: center;
+    vertical-align: bottom;           /* el texto arranca abajo, como en el Figma */
+    border: 1px solid var(--azuloscuro);
+}
+
+/* sin línea en los bordes laterales de la pantalla */
+.calendario__tabla td:first-child {
+    border-left: none;
+}
+
+.calendario__tabla td:last-child {
+    border-right: none;
+}
+
+/* Mes en vertical, leído de abajo hacia arriba */
+.calendario__tabla span {
+    display: inline-block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--futura);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 9vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--azuloscuro);
 }
 
 /* ---------- Escritorio ---------- */
