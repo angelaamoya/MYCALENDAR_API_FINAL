@@ -1,8 +1,3 @@
-/* =========================================================
-
-   MENÚ RESPONSIVE Y ACORDEÓN CON JQUERY · Diseño Web Avanzado
-   Mobile first: primero los estilos de móvil, después escritorio.
-   ========================================================= */
 
 /* ---------- Variables ---------- */
 :root {
@@ -65,9 +60,6 @@ a {
     text-decoration: none;
 }
 
-.logo span {
-    color: var(--color-acento);
-}
 
 /* Botón hamburguesa */
 .menu-btn {
