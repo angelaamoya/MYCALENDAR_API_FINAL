@@ -6,7 +6,7 @@
     <title>MyCalendar</title>
 
     <!-- Fuentes: Baskervville (Google Fonts) y Futura PT (Adobe Fonts) -->
-
+    <script src="https://unpkg.com/feather-icons"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-
     <!-- ============ CABECERA CON MENÚ RESPONSIVE ============ -->
     <header class="cabecera">
         <div class="cabecera__barra">
@@ -32,6 +31,8 @@
             <a href="#fun-facts">Fun Facts</a>
             <a href="#filters">Filters</a>
             <a href="festive-information.html">Festive information</a>
+            <i data-feather="search"></i>
+
         </nav>
     </header>
 
@@ -136,5 +137,8 @@
     <!-- enlaces -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="js/script.js"></script>
+        <script>
+      feather.replace();
+    </script>
 </body>
 </html>
