@@ -182,7 +182,7 @@ a {
 /* Contenido oculto por defecto: jQuery lo despliega */
 .acordeon__contenido {
     display: none;
-    padding: 0 1.5rem 1.5rem;          /* alineado con el título */
+    padding: 0 1.5rem 1.5rem;         
     font-family: var(--futura);
     font-size: clamp(1rem, 2.2vw + 0.3rem, 1.25rem);
     font-weight: 400;
@@ -214,19 +214,18 @@ a {
 
 .calendario__tabla {
     width: 100%;
-    table-layout: fixed;              /* las 6 columnas miden lo mismo */
+    table-layout: fixed;             
     border-collapse: collapse;
 }
 
 .calendario__tabla td {
     height: clamp(10rem, 48vw, 15rem);
-    padding: 0 0 1.6rem;              /* separa el mes del borde inferior */
+    padding: 0 0 1.6rem;             
     text-align: center;
-    vertical-align: bottom;           /* el texto arranca abajo, como en el Figma */
+    vertical-align: bottom;           
     border: 1px solid var(--azuloscuro);
 }
 
-/* sin línea en los bordes laterales de la pantalla */
 .calendario__tabla td:first-child {
     border-left: none;
 }
@@ -235,7 +234,6 @@ a {
     border-right: none;
 }
 
-/* Mes en vertical, leído de abajo hacia arriba */
 .calendario__tabla span {
     display: inline-block;
     writing-mode: vertical-rl;
@@ -248,7 +246,7 @@ a {
     color: var(--azuloscuro);
 }
 
-/* ---------- Escritorio ---------- */
+/* ---------- media querys ---------- */
 @media (min-width: 768px) {
     .cabecera {
         display: flex;
@@ -265,8 +263,6 @@ a {
         display: none;
     }
 
-    /* !important porque jQuery deja un display en línea en el HTML
-       al plegar el menú en móvil; así el menú siempre se ve en escritorio */
     .menu {
         display: flex !important;
         gap: 1.5rem;
@@ -276,5 +272,20 @@ a {
     .menu a {
         padding: 0;
         border-top: none;
+    }
+}
+@media (max-width: 467px) {
+    .calendario__tabla,
+    .calendario__tabla tbody {
+        display: block;
+    }
+
+    .calendario__tabla tbody {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .calendario__tabla tr {
+        display: contents;
     }
 }
