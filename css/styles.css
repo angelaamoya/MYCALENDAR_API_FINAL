@@ -4,9 +4,8 @@
     --azulclaro: #2EBAE2;
     --azuloscuro: #1E5E79;
     --tinta: #1B1420;
-
     --baskerville: "Baskervville", serif;
-    --futura: futura-pt, "Futura", "Century Gothic", sans-serif;
+    --futura: futura-pt, sans-serif;
 
     --espacio: 1.5rem;
     --radio: 12px;
@@ -245,8 +244,44 @@ a {
     letter-spacing: 0.04em;
     color: var(--azuloscuro);
 }
-
-/* ---------- media querys ---------- */
+/* ---------- footer ---------- */
+footer {
+    background-color: var(--azuloscuro);
+    padding: 1rem var(--espacio);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+footer h1{
+    color: var(--crema);
+    font-family: var(--baskerville);
+    font-weight: 400;
+    font-size: 3rem;
+    line-height: 1.1;
+    text-align: center;
+}
+footer p{
+    color: var(--crema);
+    font-family: var(--baskerville);
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.footer-links{
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+footer a{
+    color: var(--crema);
+    text-decoration: none;
+    font-family: var(--futura);
+    font-size: 2rem;
+}
+/* ---------- media queries ---------- */
 @media (min-width: 768px) {
     .cabecera {
         display: flex;
@@ -287,5 +322,16 @@ a {
 
     .calendario__tabla tr {
         display: contents;
+    }
+}
+@media (max-width: 464px) {
+.footer-links{
+    flex-direction: column;
+}
+    
+}
+@media (max-width: 360px) {
+    footer h1{
+        font-size: 2rem;
     }
 }
