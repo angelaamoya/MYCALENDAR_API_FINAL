@@ -121,6 +121,43 @@ a {
     outline: 3px solid var(--crema);
     outline-offset: -3px;
 }
+/* ---------- selección país ---------- */
+.pais {
+    font-family: var(--baskerville);
+    font-weight: 400;
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.region-name {
+    font-family: var(--baskerville);
+    font-weight: 400;
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.bandera {
+    display: block;
+    margin: 0 auto 1rem;
+    width: clamp(4rem, 12vw, 6rem);
+    height: auto;
+}
+.bandera__region {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+}
+.bandera__pais {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
 /* ---------- Filtros ---------- */
 .filtros__titulo{
     font-family: var(--baskerville);
