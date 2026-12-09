@@ -31,13 +31,43 @@
             <a href="#fun-facts">Fun Facts</a>
             <a href="#filters">Filters</a>
             <a href="festive-information.html">Festive information</a>
-            <i data-feather="search"></i>
+            <a href="busqueda.html"><i data-feather="search"></i></a>
 
         </nav>
     </header>
 
     <main id="calendario">
-
+         <!-- ============ filtros ============ -->
+          <section class="filtros" id="filters">
+            <h2 class="filtros__titulo">Filters</h2>
+            <div class="filtros__estaciones">
+                <button type="button" class="filtros__opcion">Winter</button>
+                <button type="button" class="filtros__opcion">Spring</button>
+                <button type="button" class="filtros__opcion">Summer</button>
+                <button type="button" class="filtros__opcion">Fall</button>
+            </div>
+            <div class="filtros__regiones">
+                <select name="regiones" id="regiones" class="filtros__opcion">
+                    <option value="">Spain</option>
+                    <option value="andalucia">Andalucía</option>
+                    <option value="aragon">Aragón</option>
+                    <option value="asturias">Asturias</option>
+                    <option value="baleares">Baleares</option>
+                    <option value="canarias">Canarias</option>
+                    <option value="cantabria">Cantabria</option>
+                    <option value="castilla-la mancha">Castilla-La Mancha</option>
+                    <option value="castilla y leon">Castilla y León</option>
+                    <option value="cataluña">Cataluña</option>
+                    <option value="comunidad valenciana">Comunidad Valenciana</option>
+                    <option value="extremadura">Extremadura</option>
+                    <option value="galicia">Galicia</option>
+                    <option value="madrid">Madrid</option>
+                    <option value="murcia">Murcia</option>
+                    <option value="navarra">Navarra</option>
+                    <option value="pais vasco">País Vasco</option>
+                    <option value="rioja">La Rioja</option>
+                </select>
+            </div>
         <!-- ============ CALENDARIO (TABLA) ============ -->
         <section class="calendario" aria-labelledby="titulo-calendario">
             <h2 class="calendario__titulo" id="titulo-calendario">Calendar</h2>
@@ -137,6 +167,7 @@
     <!-- enlaces -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/app.js"></script>  
         <script>
       feather.replace();
     </script>

@@ -121,7 +121,62 @@ a {
     outline: 3px solid var(--crema);
     outline-offset: -3px;
 }
-
+/* ---------- Filtros ---------- */
+.filtros__titulo{
+    font-family: var(--baskerville);
+    font-weight: 400;
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.filtros__estaciones{
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+.filtros__regiones{
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-top: 1.5rem;
+}
+.filtros__opcion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;              
+}
+.mas {
+    width: 1.2em;              
+    height: 1.2em;
+    flex-shrink: 0;
+}
+button.filtros__opcion, .filtros__opcion{
+    background-color: var(--azuloscuro);
+    color: var(--crema);
+    font-family: var(--futura);
+    font-size: clamp(1rem, 2.2vw + 0.3rem, 1.25rem);
+    font-weight: 400;
+    line-height: 1.5;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radio);
+    border: none;
+}
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0.8rem 3.5rem 0.8rem 1.5rem;   
+    color: var(--crema);
+    border: none;
+    border-radius: 20px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23F4E9D9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.25rem center;   
+    background-size: 1.2rem;
+}
 /* ---------- Título de la página ---------- */
 .titulo-pagina {
     font-family: var(--baskerville);
@@ -281,6 +336,10 @@ footer a{
     font-family: var(--futura);
     font-size: 2rem;
 }
+/* ---------- busqueda ---------- */
+.busqueda{
+    background-color: var(--azuloscuro);
+}
 /* ---------- media queries ---------- */
 @media (min-width: 768px) {
     .cabecera {
@@ -319,7 +378,11 @@ footer a{
         display: grid;
         grid-template-columns: repeat(3, 1fr);
     }
-
+    .calendario__tabla td {
+        display: flex;
+        align-items: flex-end; 
+        justify-content: center;       
+    }
     .calendario__tabla tr {
         display: contents;
     }
@@ -333,5 +396,9 @@ footer a{
 @media (max-width: 360px) {
     footer h1{
         font-size: 2rem;
+    }
+    .filtros__estaciones{
+        display:grid;
+        grid-template-columns: 2fr 2fr;
     }
 }
