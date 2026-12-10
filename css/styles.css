@@ -423,11 +423,10 @@ footer a{
     .calendario__tabla tr {
         display: contents;
     }
-}
-@media (max-width: 464px) {
-.footer-links{
-    flex-direction: column;
-}
+
+    .footer-links{
+        flex-direction: column;
+    }
     
 }
 @media (max-width: 360px) {
